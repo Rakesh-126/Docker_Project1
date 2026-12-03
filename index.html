@@ -1,0 +1,402 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Groww - Investment Platform</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f8f9fa;
+            color: #222;
+        }
+
+        /* Navbar */
+        nav {
+            background: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #00b386;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        nav ul li {
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        nav ul li:hover {
+            color: #00b386;
+        }
+
+        .login-btn {
+            background: #00b386;
+            color: white;
+            padding: 10px 22px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* Main Container */
+        .container {
+            width: 85%;
+            margin: 35px auto;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .welcome h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        /* Market Overview */
+        .market {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px #e5e5e5;
+        }
+
+        .card h3 {
+            color: #666;
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .green {
+            color: #00a86b;
+        }
+
+        .red {
+            color: #e63946;
+        }
+
+        /* Search */
+        .search {
+            margin: 25px 0;
+        }
+
+        .search input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            font-size: 16px;
+        }
+
+        /* Stocks */
+        .stocks {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .stock-card {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px #e5e5e5;
+        }
+
+        .stock-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .stock-card p {
+            margin: 8px 0;
+        }
+
+        .stock-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .stock-actions button {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .buy {
+            background: #00b386;
+            color: white;
+        }
+
+        .sell {
+            background: #fff0f0;
+            color: #e63946;
+        }
+
+        /* Portfolio */
+        .portfolio {
+            margin-top: 40px;
+        }
+
+        .portfolio-card {
+            background: white;
+            padding: 25px;
+            margin-top: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px #e5e5e5;
+        }
+
+        footer {
+            text-align: center;
+            background: white;
+            padding: 25px;
+            margin-top: 50px;
+            color: #777;
+        }
+
+        @media(max-width: 768px) {
+            nav {
+                padding: 15px 5%;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            nav ul {
+                gap: 12px;
+                font-size: 13px;
+                flex-wrap: wrap;
+            }
+
+            .container {
+                width: 92%;
+            }
+
+            .market, .stocks {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">groww</div>
+
+        <ul>
+            <li>Explore</li>
+            <li>Stocks</li>
+            <li>Mutual Funds</li>
+            <li>IPO</li>
+        </ul>
+
+        <button class="login-btn" onclick="login()">Login</button>
+    </nav>
+
+    <div class="container">
+
+        <!-- Welcome -->
+        <div class="welcome">
+            <h1>Welcome to Groww</h1>
+            <p>Invest in stocks and mutual funds easily.</p>
+        </div>
+
+        <!-- Market Overview -->
+        <h2>Market Overview</h2>
+
+        <div class="market">
+
+            <div class="card">
+                <h3>NIFTY 50</h3>
+                <div class="price">24,850.50</div>
+                <p class="green">+125.30 (0.51%)</p>
+            </div>
+
+            <div class="card">
+                <h3>SENSEX</h3>
+                <div class="price">81,450.20</div>
+                <p class="green">+350.40 (0.43%)</p>
+            </div>
+
+            <div class="card">
+                <h3>BANK NIFTY</h3>
+                <div class="price">56,200.80</div>
+                <p class="red">-120.50 (0.21%)</p>
+            </div>
+
+        </div>
+
+        <!-- Search Stocks -->
+        <h2>Explore Stocks</h2>
+
+        <div class="search">
+            <input type="text" id="searchInput"
+            placeholder="Search stocks..." onkeyup="searchStocks()">
+        </div>
+
+        <!-- Stock List -->
+        <div class="stocks" id="stockList">
+
+            <div class="stock-card">
+                <h3>Reliance Industries</h3>
+                <p>RELIANCE</p>
+                <div class="price">₹1,250.00</div>
+                <p class="green">+2.5%</p>
+                <div class="stock-actions">
+                    <button class="buy" onclick="trade('Buy','Reliance Industries')">Buy</button>
+                    <button class="sell" onclick="trade('Sell','Reliance Industries')">Sell</button>
+                </div>
+            </div>
+
+            <div class="stock-card">
+                <h3>Tata Consultancy</h3>
+                <p>TCS</p>
+                <div class="price">₹3,450.00</div>
+                <p class="green">+1.8%</p>
+                <div class="stock-actions">
+                    <button class="buy" onclick="trade('Buy','TCS')">Buy</button>
+                    <button class="sell" onclick="trade('Sell','TCS')">Sell</button>
+                </div>
+            </div>
+
+            <div class="stock-card">
+                <h3>Infosys</h3>
+                <p>INFY</p>
+                <div class="price">₹1,650.00</div>
+                <p class="red">-0.8%</p>
+                <div class="stock-actions">
+                    <button class="buy" onclick="trade('Buy','Infosys')">Buy</button>
+                    <button class="sell" onclick="trade('Sell','Infosys')">Sell</button>
+                </div>
+            </div>
+
+            <div class="stock-card">
+                <h3>HDFC Bank</h3>
+                <p>HDFCBANK</p>
+                <div class="price">₹1,720.00</div>
+                <p class="green">+1.2%</p>
+                <div class="stock-actions">
+                    <button class="buy" onclick="trade('Buy','HDFC Bank')">Buy</button>
+                    <button class="sell" onclick="trade('Sell','HDFC Bank')">Sell</button>
+                </div>
+            </div>
+
+            <div class="stock-card">
+                <h3>Wipro</h3>
+                <p>WIPRO</p>
+                <div class="price">₹550.00</div>
+                <p class="red">-1.1%</p>
+                <div class="stock-actions">
+                    <button class="buy" onclick="trade('Buy','Wipro')">Buy</button>
+                    <button class="sell" onclick="trade('Sell','Wipro')">Sell</button>
+                </div>
+            </div>
+
+            <div class="stock-card">
+                <h3>ICICI Bank</h3>
+                <p>ICICIBANK</p>
+                <div class="price">₹1,180.00</div>
+                <p class="green">+0.9%</p>
+                <div class="stock-actions">
+                    <button class="buy" onclick="trade('Buy','ICICI Bank')">Buy</button>
+                    <button class="sell" onclick="trade('Sell','ICICI Bank')">Sell</button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Portfolio -->
+        <div class="portfolio">
+            <h2>My Portfolio</h2>
+
+            <div class="portfolio-card">
+                <h3>Total Investment</h3>
+                <div class="price">₹50,000</div>
+
+                <br>
+
+                <h3>Current Value</h3>
+                <div class="price">₹55,500</div>
+
+                <br>
+
+                <h3>Total Returns</h3>
+                <div class="price green">+₹5,500 (+11%)</div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2026 Groww Clone | Educational Demo Project</p>
+        <p>Not affiliated with Groww. Stock prices are fictional demo data.</p>
+    </footer>
+
+    <script>
+
+        function login() {
+            alert("Login functionality will be added soon!");
+        }
+
+        function trade(action, stock) {
+            alert(action + " order selected for " + stock +
+            ". This is only a demo.");
+        }
+
+        function searchStocks() {
+            let input = document.getElementById("searchInput")
+                .value.toLowerCase();
+
+            let cards = document.querySelectorAll(".stock-card");
+
+            cards.forEach(function(card) {
+                let stockName = card.innerText.toLowerCase();
+
+                if(stockName.includes(input)) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+
+    </script>
+
+</body>
+</html>
